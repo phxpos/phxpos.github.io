@@ -163,7 +163,7 @@ h2{font-size:clamp(2.3rem,1.5rem + 3.4vw,4rem); line-height:1; color:var(--blue)
     <span class="wordmark">PHX POS <em>&amp; Payments</em><small>Surprise, Arizona</small></span>
   </a>
   <nav aria-label="Page">
-    <a href="#offer">The offer</a><a href="#switch">Switching</a><a href="#area">Service area</a>
+    <a href="#offer">The offer</a><a href="#switch">Switching</a><a href="#area">Service area</a><a href="#contact">Contact</a>
   </nav>
 </header>
 
@@ -284,6 +284,25 @@ footer strong{color:var(--cream); font-family:"Zilla Slab",serif; font-size:1.15
 footer a{color:var(--cream)}
 footer .fine-print{font-size:.8rem; color:#8E9BD6; align-self:center}
 
+/* ---------- CONTACT : cream sign card ---------- */
+.contact{padding:5rem 0 5.4rem}
+.contact-card{
+  max-width:42rem; margin:0 auto; text-align:center; position:relative;
+  background:var(--paper); border:4px solid var(--blue); outline:2px solid var(--paper); outline-offset:5px;
+  box-shadow:14px 16px 0 rgba(14,27,84,.4); padding:2.8rem 2.2rem 2.5rem; transform:rotate(-.5deg);
+}
+.contact-card::before,.contact-card::after{ /* screws, like the hero sign */
+  content:""; position:absolute; width:.62rem; height:.62rem; border-radius:50%;
+  background:radial-gradient(circle at 35% 35%, #fdfdfd, #8a8a8a 70%); box-shadow:inset 0 0 0 1.5px rgba(20,33,94,.5)}
+.contact-card::before{top:.55rem; left:.55rem}
+.contact-card::after{top:.55rem; right:.55rem}
+.contact-card .sec-no{color:var(--blue)}
+.contact-card h2{font-size:clamp(2rem,1.5rem + 2.4vw,3.1rem)}
+.contact-card h2 .o{color:var(--orange-d)}
+.contact-card p{max-width:31rem; margin:1.1rem auto 0; font-size:1.08rem}
+.contact-card .cta-row{justify-content:center}
+.contact-card .hand-note{font-size:1.6rem; color:var(--orange-d); display:inline-block; transform:rotate(-2deg); margin-top:1.3rem}
+
 @media (max-width:1080px){
   .offer-grid{grid-template-columns:1fr}
   .offer-side{max-width:26rem}
@@ -378,6 +397,19 @@ footer .fine-print{font-size:.8rem; color:#8E9BD6; align-self:center}
       <span class="hand hand-note">no contract to sign at the demo. promise.</span>
     </div>
   </section>
+
+  <!-- CONTACT -->
+  <section class="contact halftone" id="contact"><div class="wrap">
+    <div class="contact-card">
+      <span class="sec-no">04 · CONTACT</span>
+      <h2>Start with a question, <span class="o">if you like.</span></h2>
+      <p>Not every conversation needs a demo. The button opens a short contact form — name, restaurant, phone, and anything you want us to know — and sends it straight to us. We read it and reply ourselves.</p>
+      <div class="cta-row">
+        <a class="btn btn-solid" href="https://docs.google.com/forms/d/e/1FAIpQLSetuv8qV6-qAtZX3mPBitlY34xempCK_6RNmQKbw9ULLe9-QQ/viewform" target="_blank" rel="noopener">Contact us</a>
+      </div>
+      <span class="hand hand-note">we answer our own mail</span>
+    </div>
+  </div></section>
 </main>
 
 <footer><div class="wrap">
