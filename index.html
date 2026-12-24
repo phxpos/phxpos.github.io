@@ -34,7 +34,7 @@ body::after{
 }
 h1,h2,h3{font-family:"Zilla Slab",Georgia,serif; text-wrap:balance; margin:0}
 p{text-wrap:pretty}
-img{max-width:100%; display:block}
+img{max-width:100%; height:auto; display:block}
 a{color:var(--blue)}
 :focus-visible{outline:3px solid var(--orange); outline-offset:3px}
 .wrap{width:min(1240px,100% - 2.5rem); margin-inline:auto}
@@ -163,7 +163,7 @@ h2{font-size:clamp(2.3rem,1.5rem + 3.4vw,4rem); line-height:1; color:var(--blue)
     <span class="wordmark">PHX POS <em>&amp; Payments</em><small>Surprise, Arizona</small></span>
   </a>
   <nav aria-label="Page">
-    <a href="#offer">The offer</a><a href="#fees">Card fees</a><a href="#switch">Switching</a><a href="#area">Service area</a>
+    <a href="#offer">The offer</a><a href="#switch">Switching</a><a href="#area">Service area</a>
   </nav>
 </header>
 
@@ -181,7 +181,7 @@ h2{font-size:clamp(2.3rem,1.5rem + 3.4vw,4rem); line-height:1; color:var(--blue)
           <a class="btn btn-ghost" href="https://phxpos.github.io/phxpos-demo/">Run the self-guided demo</a>
         </div>
         <span class="hand hand-note">← that&rsquo;s the whole pitch, really</span>
-        <p class="fine">We bring the system to your restaurant and run your actual menu on it. No pressure, nothing to sign. Enterprise terms — free core hardware for qualifying merchants; we will walk through exactly what qualifies at your demo, in plain numbers.</p>
+        <p class="fine">We bring the system to your restaurant and run your actual menu on it. No pressure, nothing to sign. Free core hardware for qualifying merchants; we will walk through exactly what qualifies at your demo, in plain numbers.</p>
       </div>
       <figure class="p-mini" style="margin:0">
         <img src="assets/bundle-station.jpg" alt="TableTurn POS station with receipt printer and payment device" width="1536" height="1024">
@@ -218,41 +218,6 @@ h2{font-size:clamp(2.3rem,1.5rem + 3.4vw,4rem); line-height:1; color:var(--blue)
   </div></section>
 
 <style>
-/* ---------- FEES : sunburst cream, big receipt, red-pencil circle ---------- */
-.fees{background:
-  radial-gradient(900px 520px at 10% -4%, rgba(245,166,35,.4), transparent 62%),
-  linear-gradient(180deg,#FFF3D6, var(--cream))}
-.fee-grid{display:grid; grid-template-columns:1fr .95fr; gap:3.4rem; align-items:start}
-.fee-copy p{font-size:1.14rem; max-width:32rem}
-.fee-copy .big{font-family:"Zilla Slab",serif; font-weight:700; color:var(--blue);
-  font-size:clamp(2.5rem,1.8rem + 3.2vw,4.2rem); line-height:1; margin:1.4rem 0}
-.fee-copy .big .o{color:var(--orange-d)}
-.pencil{position:relative; display:inline-block; padding:.05em .3em}
-.pencil svg{position:absolute; inset:-.22em -.24em; width:calc(100% + .48em); height:calc(100% + .44em); overflow:visible; pointer-events:none}
-.receipt-wrap{position:relative; padding-top:1.2rem}
-.receipt{background:var(--paper); color:var(--ink); padding:2.1rem 2rem 1.7rem;
-  box-shadow:16px 16px 0 var(--orange); transform:rotate(-1.6deg); position:relative;
-  clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),97.5% 100%,95% calc(100% - 10px),92.5% 100%,90% calc(100% - 10px),87.5% 100%,85% calc(100% - 10px),82.5% 100%,80% calc(100% - 10px),77.5% 100%,75% calc(100% - 10px),72.5% 100%,70% calc(100% - 10px),67.5% 100%,65% calc(100% - 10px),62.5% 100%,60% calc(100% - 10px),57.5% 100%,55% calc(100% - 10px),52.5% 100%,50% calc(100% - 10px),47.5% 100%,45% calc(100% - 10px),42.5% 100%,40% calc(100% - 10px),37.5% 100%,35% calc(100% - 10px),32.5% 100%,30% calc(100% - 10px),27.5% 100%,25% calc(100% - 10px),22.5% 100%,20% calc(100% - 10px),17.5% 100%,15% calc(100% - 10px),12.5% 100%,10% calc(100% - 10px),7.5% 100%,5% calc(100% - 10px),2.5% 100%,0 calc(100% - 10px))}
-.receipt h3{font-size:1.2rem; text-transform:uppercase; letter-spacing:.16em; text-align:center;
-  border-bottom:2px dashed rgba(24,45,137,.5); padding-bottom:.8rem; margin-bottom:1rem; color:var(--blue)}
-.receipt table{width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; font-size:1.06rem}
-.receipt td{padding:.62rem 0; border-bottom:1px dotted rgba(24,45,137,.4)}
-.receipt td:last-child{text-align:right; font-weight:700}
-.receipt .total td{border-bottom:none; border-top:2.5px solid var(--blue);
-  font-family:"Zilla Slab",serif; font-size:1.75rem; color:var(--orange-d); padding-top:.9rem}
-.receipt .note{font-size:.82rem; margin:1rem 0 .4rem; text-align:center}
-.stamp{position:absolute; right:-.9rem; top:-.4rem; z-index:3; transform:rotate(8deg);
-  border:3.5px solid var(--red); color:var(--red); background:rgba(255,246,222,.94);
-  font-family:"Zilla Slab",serif; font-weight:700; text-transform:uppercase; letter-spacing:.07em;
-  padding:.4rem .85rem; font-size:1.05rem; text-align:center; line-height:1.1;
-  box-shadow:inset 0 0 0 2px rgba(179,58,30,.3)}
-.p-tap{position:relative; width:82%; margin:2.8rem 0 0 auto; transform:rotate(2.5deg);
-  background:#fff; padding:.6rem .6rem 0; border:1px solid rgba(20,33,94,.25); box-shadow:0 16px 30px rgba(14,27,84,.3)}
-.p-tap figcaption{font-family:Caveat,cursive; font-weight:700; font-size:1.35rem; color:var(--ink); text-align:center; padding:.35rem .2rem .6rem}
-.p-tap::before{content:""; position:absolute; top:-.8rem; left:50%; width:6.5rem; height:1.55rem;
-  transform:translateX(-50%) rotate(-3deg); background:rgba(253,236,205,.85);
-  border-left:1px dashed rgba(20,33,94,.25); border-right:1px dashed rgba(20,33,94,.25); z-index:2}
-
 /* ---------- SWITCH : orange field, road, photo strip ---------- */
 .switch{background:var(--orange); color:#2A1600; overflow:hidden}
 .switch::before{content:""; position:absolute; inset:0; opacity:.12;
@@ -325,7 +290,6 @@ footer .fine-print{font-size:.8rem; color:#8E9BD6; align-self:center}
 }
 @media (max-width:980px){
   nav{display:none}
-  .fee-grid{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr 1fr}
   .road::before{display:none}
   .step:nth-child(odd),.step:nth-child(even){transform:none}
@@ -348,8 +312,6 @@ footer .fine-print{font-size:.8rem; color:#8E9BD6; align-self:center}
   .photo-row{grid-template-columns:1fr}
   .photo-row figure:nth-child(2){transform:rotate(1deg)}
   .strip .wrap{justify-content:flex-start}
-  .p-tap{width:94%}
-  .stamp{right:.2rem}
   .brow{grid-template-columns:3.2rem 1fr}
   .brow .tag{grid-column:2; justify-self:start}
   .brow p{grid-column:2}
@@ -357,44 +319,9 @@ footer .fine-print{font-size:.8rem; color:#8E9BD6; align-self:center}
 }
 </style>
 
-  <!-- FEES -->
-  <section class="fees halftone" id="fees"><div class="wrap">
-    <div class="sec-head"><span class="sec-no">02 · CARD FEES</span>
-      <h2>Do the math on your own dining room.</h2></div>
-    <div class="fee-grid">
-      <div class="fee-copy">
-        <p>Card fees never send an invoice. They take a cut of every card ticket, every day, before the money reaches your account.</p>
-        <p class="big">$50k a month in card sales ≈ <span class="pencil"><span class="o">$18,000</span><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="20" rx="47" ry="16" fill="none" stroke="#B33A1E" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="290" stroke-dashoffset="14" transform="rotate(-2 50 20)"/></svg></span> a year in fees.</p>
-        <p>At roughly 3%, that is about $1,500 a month. That is a line cook. That is a new oven. With dual pricing or cash discount on TableTurn, that cost can come off your books.</p>
-        <p>Every restaurant&rsquo;s numbers are different — we will run yours in person, free.</p>
-        <div class="cta-row"><a class="btn btn-solid" href="mailto:phxpos@gmail.com?subject=Run%20my%20fee%20numbers">Run my numbers</a>
-        <span class="hand" style="font-size:1.55rem;color:var(--orange-d);transform:rotate(-2deg)">takes about 20 minutes →</span></div>
-      </div>
-      <div>
-        <div class="receipt-wrap">
-          <div class="stamp">Yours<br>to keep</div>
-          <div class="receipt" role="table" aria-label="Example card fee math">
-            <h3>*** Example month ***</h3>
-            <table>
-              <tr><td>Card sales</td><td>$50,000</td></tr>
-              <tr><td>Typical card fee rate</td><td>≈ 3%</td></tr>
-              <tr><td>Fees per month</td><td>$1,500</td></tr>
-              <tr class="total"><td>Fees per year</td><td>$18,000</td></tr>
-            </table>
-            <p class="note">Example math for illustration — your rate and volume decide your real number.</p>
-          </div>
-        </div>
-        <figure class="p-tap" style="margin-left:auto">
-          <img src="assets/pay-table.jpg" alt="Server taking a card payment on a TableTurn handheld at an outdoor cafe table" width="1402" height="1122" loading="lazy">
-          <figcaption>tap. done. fee&rsquo;s not yours.</figcaption>
-        </figure>
-      </div>
-    </div>
-  </div></section>
-
   <!-- SWITCH -->
   <section class="switch" id="switch"><div class="wrap">
-    <div class="sec-head"><span class="sec-no">03 · SWITCHING</span>
+    <div class="sec-head"><span class="sec-no">02 · SWITCHING</span>
       <h2>Four stops. No blank-system weekend.</h2>
       <p>No finding menu mistakes mid-rush on a Friday, either.</p></div>
     <div class="road"><div class="steps">
@@ -430,7 +357,7 @@ footer .fine-print{font-size:.8rem; color:#8E9BD6; align-self:center}
     <div class="area-bg">
       <img src="assets/dining-station.jpg" alt="Server ringing at a TableTurn station in a full-service dining room" width="1402" height="1122" loading="lazy">
       <div class="area-panel">
-        <span class="sec-no" style="color:var(--sun)">04 · SERVICE AREA</span>
+        <span class="sec-no" style="color:var(--sun)">03 · SERVICE AREA</span>
         <h2>West Valley only. <span class="o">On purpose.</span></h2>
         <p>We sell and support TableTurn in six cities, because local support only works if we can actually get to you. If your restaurant is here, so are we.</p>
         <ul class="area-list">
