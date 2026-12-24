@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://phxpos.github.io/sitemap.xml

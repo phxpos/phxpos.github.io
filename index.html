@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHX POS &amp; Payments — Restaurant POS for the West Valley</title>
+<meta name="description" content="TableTurn POS for West Valley restaurants. Free core hardware for qualifying merchants, no SaaS fees through 2027, no contract, local in-person support.">
+<meta property="og:title" content="PHX POS &amp; Payments — Restaurant POS for the West Valley">
+<meta property="og:description" content="TableTurn POS for West Valley restaurants. Free core hardware for qualifying merchants, no SaaS fees through 2027, no contract, local in-person support.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://phxpos.github.io/assets/logo.jpg">
+<link rel="icon" href="assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FDECCD; --paper:#FFF6DE; --blue:#182D89; --blue-deep:#0E1B54; --ink:#14215E;
+  --orange:#EA791E; --orange-d:#C85F0E; --sun:#F5A623; --red:#B33A1E;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink); overflow-x:hidden;
+  background:var(--cream);
+  font-family:Inter,system-ui,sans-serif; font-size:1.0625rem; line-height:1.6;
+}
+/* halftone dot screen over cream areas */
+.halftone{background-image:radial-gradient(rgba(24,45,137,.09) 1.2px, transparent 1.35px); background-size:14px 14px}
+/* paper grain, fixed overlay */
+body::after{
+  content:""; position:fixed; inset:0; z-index:80; pointer-events:none; opacity:.055; mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+h1,h2,h3{font-family:"Zilla Slab",Georgia,serif; text-wrap:balance; margin:0}
+p{text-wrap:pretty}
+img{max-width:100%; display:block}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--orange); outline-offset:3px}
+.wrap{width:min(1240px,100% - 2.5rem); margin-inline:auto}
+.hand{font-family:Caveat,cursive; font-weight:700}
+/* misregistered print shadow — sign-shop ink offset */
+.reg{text-shadow:.045em .045em 0 rgba(234,121,30,.85), -.03em -.03em 0 rgba(24,45,137,.35)}
+.reg-cream{text-shadow:.05em .05em 0 rgba(14,27,84,.9), -.03em -.03em 0 rgba(234,121,30,.55)}
+
+/* torn paper edge divider */
+.tear{display:block; width:100%; height:26px; margin-bottom:-1px}
+
+/* top strip */
+.strip{background:var(--blue-deep); color:var(--cream); font-size:.8rem; letter-spacing:.16em; text-transform:uppercase; font-weight:700; position:relative; z-index:5}
+.strip .wrap{display:flex; justify-content:space-between; gap:1rem; padding:.55rem 0; flex-wrap:wrap}
+.strip .dot{color:var(--orange)}
+
+/* masthead */
+.masthead{display:flex; align-items:center; justify-content:space-between; gap:2rem; padding:1.1rem 0 .9rem; position:relative; z-index:5}
+.logo-chip{display:flex; align-items:center; gap:1rem; text-decoration:none}
+.logo-chip img{width:86px; height:auto; border:2.5px solid var(--blue); box-shadow:5px 5px 0 var(--orange); transform:rotate(-1.5deg)}
+.wordmark{font-family:"Zilla Slab",Georgia,serif; font-weight:700; font-size:clamp(1.7rem,1.2rem + 2vw,2.5rem); line-height:.95; color:var(--blue)}
+.wordmark em{font-style:normal; color:var(--orange-d)}
+.wordmark small{display:block; font-family:Inter,sans-serif; font-size:.68rem; letter-spacing:.34em; text-transform:uppercase; font-weight:800; margin-top:.4rem; color:var(--ink)}
+nav{display:flex; gap:1.7rem; font-weight:700; font-size:.95rem}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline; text-decoration-color:var(--orange); text-decoration-thickness:3px; text-underline-offset:5px}
+
+/* ---------- HERO : photo-led poster ---------- */
+.hero{position:relative; margin-top:.4rem}
+.hero-photo{position:relative; border-block:4px solid var(--blue-deep); height:63rem}
+.hero-photo>img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 58%}
+.hero-photo::after{content:""; position:absolute; inset:0;
+  background:linear-gradient(90deg, rgba(14,27,84,.42) 0%, rgba(14,27,84,0) 46%), linear-gradient(0deg, rgba(14,27,84,.35), transparent 34%)}
+.hero-sign{
+  position:absolute; z-index:3; left:max(1.25rem,calc(50% - 620px)); top:50%; transform:translateY(-54%) rotate(-1.2deg);
+  width:min(37rem,calc(100% - 2.5rem));
+  background:var(--cream); border:4px solid var(--blue); outline:2px solid var(--cream); outline-offset:5px;
+  box-shadow:18px 20px 0 rgba(14,27,84,.55); padding:1.9rem 2.1rem 1.8rem;
+}
+.hero-sign::before,.hero-sign::after{ /* screws */
+  content:""; position:absolute; width:.62rem; height:.62rem; border-radius:50%;
+  background:radial-gradient(circle at 35% 35%, #fdfdfd, #8a8a8a 70%); box-shadow:inset 0 0 0 1.5px rgba(20,33,94,.5)}
+.hero-sign::before{top:.55rem; left:.55rem}
+.hero-sign::after{top:.55rem; right:.55rem}
+.kicker{display:inline-block; transform:rotate(-1.5deg); border:2.5px solid var(--blue); padding:.3rem .8rem;
+  font-size:.76rem; font-weight:800; letter-spacing:.18em; text-transform:uppercase; background:var(--orange);
+  color:#241100; box-shadow:4px 4px 0 var(--blue)}
+h1{margin-top:1.2rem; font-size:clamp(2.7rem,1.9rem + 4.2vw,4.7rem); line-height:.96; font-weight:700; color:var(--blue); letter-spacing:-.015em}
+h1 .o{color:var(--orange-d)}
+h1 .hl{background:linear-gradient(transparent 56%, rgba(245,166,35,.75) 56%, rgba(245,166,35,.75) 94%, transparent 94%); padding:0 .06em}
+.hero-sign .lede{font-size:1.13rem; margin:1.15rem 0 0; max-width:31rem}
+.cta-row{display:flex; gap:1rem; flex-wrap:wrap; margin-top:1.7rem; align-items:center}
+.btn{display:inline-block; padding:1rem 1.8rem; font-weight:800; text-decoration:none; border:2.5px solid var(--blue); font-size:1rem}
+.btn-solid{background:var(--orange); color:#241100; box-shadow:6px 6px 0 var(--blue); transform:rotate(-.6deg)}
+.btn-solid:hover{transform:rotate(0) translate(2px,2px); box-shadow:4px 4px 0 var(--blue)}
+.btn-ghost{background:var(--paper); color:var(--blue)}
+.btn-ghost:hover{background:#fff}
+.fine{font-size:.86rem; margin-top:1rem; max-width:31rem}
+.hero-sign .hand-note{font-size:1.6rem; color:var(--orange-d); transform:rotate(-2deg); display:inline-block; margin-top:.9rem}
+/* starburst badge on the photo */
+.burst{
+  position:absolute; z-index:4; right:max(1.5rem,calc(50% - 600px)); top:2.2rem; width:10.5rem; height:10.5rem;
+  display:grid; place-items:center; text-align:center; transform:rotate(10deg);
+  background:var(--sun); color:#2A1600;
+  clip-path:polygon(50% 0%,59% 12%,72% 5%,78% 17%,92% 14%,93% 28%,100% 33%,95% 45%,100% 55%,91% 62%,95% 75%,84% 79%,85% 92%,73% 90%,68% 100%,57% 91%,45% 99%,40% 88%,27% 93%,25% 80%,12% 82%,13% 68%,2% 63%,8% 52%,1% 41%,11% 35%,9% 21%,21% 20%,24% 7%,36% 11%,44% 2%);
+  filter:drop-shadow(5px 6px 0 rgba(14,27,84,.7));
+}
+.burst b{font-family:"Zilla Slab",serif; font-size:1.45rem; line-height:1.02; display:block; padding:0 1.4rem}
+.burst small{font-size:.68rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase}
+/* taped polaroid hanging off the sign */
+.hero .p-mini{
+  position:absolute; z-index:4; right:max(1.5rem,calc(50% - 590px)); bottom:-2.6rem; width:15.5rem;
+  background:#fff; padding:.55rem .55rem 0; border:1px solid rgba(20,33,94,.25); transform:rotate(4deg);
+  box-shadow:0 16px 30px rgba(14,27,84,.4)}
+.hero .p-mini figcaption{font-family:Caveat,cursive; font-weight:700; font-size:1.3rem; text-align:center; padding:.35rem .2rem .55rem; color:var(--ink)}
+.hero .p-mini::before{content:""; position:absolute; top:-.8rem; left:50%; width:6.5rem; height:1.55rem;
+  transform:translateX(-50%) rotate(-4deg); background:rgba(253,236,205,.85);
+  border-left:1px dashed rgba(20,33,94,.25); border-right:1px dashed rgba(20,33,94,.25); box-shadow:0 2px 5px rgba(14,27,84,.2); z-index:2}
+
+/* city marquee */
+.cities-clip{overflow:hidden; padding:1.1rem 0; margin-top:2.3rem}
+.cities{background:var(--orange); color:#241100; overflow:hidden; transform:rotate(-1deg) scale(1.02);
+  border-block:3px solid var(--blue-deep); box-shadow:0 10px 24px rgba(14,27,84,.25); position:relative; z-index:2}
+.cities-inner{display:flex; white-space:nowrap; font-family:"Zilla Slab",serif; font-weight:700;
+  font-size:1.3rem; padding:.75rem 0; animation:slide 34s linear infinite; width:max-content}
+.cities span{padding:0 1.5rem}
+.cities b{color:var(--blue)}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.cities-inner{animation:none} html{scroll-behavior:auto}}
+
+/* sections */
+section{padding:4.8rem 0; position:relative}
+.sec-head{margin-bottom:2.4rem; max-width:48rem}
+.sec-no{display:inline-block; font-family:"Zilla Slab",serif; font-weight:700; letter-spacing:.12em;
+  border:2.5px solid currentColor; padding:.15rem .7rem; transform:rotate(-1.5deg); margin-bottom:1rem; font-size:.95rem}
+h2{font-size:clamp(2.3rem,1.5rem + 3.4vw,4rem); line-height:1; color:var(--blue)}
+.sec-head p{font-size:1.08rem; max-width:38rem}
+
+/* ---------- OFFER : blue menu board + taped station photo ---------- */
+.offer{background:var(--blue); color:var(--cream)}
+.offer::before{content:""; position:absolute; inset:0; opacity:.13;
+  background:repeating-linear-gradient(-45deg, transparent 0 26px, rgba(253,236,205,.5) 26px 27px)}
+.offer .wrap{position:relative}
+.offer h2{color:var(--cream)} .offer h2 .o{color:var(--sun)}
+.offer .sec-no{color:var(--sun)}
+.offer-grid{display:grid; grid-template-columns:1fr 19rem; gap:2.6rem; align-items:start}
+.board{border:3px solid var(--cream); outline:1.5px solid rgba(253,236,205,.6); outline-offset:6px;
+  padding:1.1rem clamp(1rem,3vw,2.3rem); background:rgba(14,27,84,.55)}
+.brow{display:grid; grid-template-columns:4.4rem 1fr auto; gap:.4rem 1.5rem; align-items:baseline;
+  padding:1.3rem .2rem; border-bottom:1.5px dashed rgba(253,236,205,.45)}
+.brow:last-child{border-bottom:none}
+.brow .n{font-family:"Zilla Slab",serif; font-size:2.4rem; font-weight:700; color:var(--sun); line-height:1}
+.brow h3{font-size:1.5rem; color:#fff; line-height:1.15}
+.brow p{margin:.25rem 0 0; color:#E7ECFF; grid-column:2}
+.brow .tag{font-family:Caveat,cursive; font-weight:700; font-size:1.45rem; color:var(--sun);
+  transform:rotate(-4deg); white-space:nowrap}
+.offer-side{position:relative}
+.offer-side .polaroid{background:#fff; padding:.6rem .6rem 0; border:1px solid rgba(20,33,94,.3);
+  box-shadow:0 16px 30px rgba(0,0,0,.35); transform:rotate(2.5deg); position:relative}
+.offer-side .polaroid figcaption{font-family:Caveat,cursive; font-weight:700; font-size:1.3rem; color:var(--ink);
+  text-align:center; padding:.35rem .2rem .6rem}
+.offer-side .polaroid::before{content:""; position:absolute; top:-.8rem; left:50%; width:6.5rem; height:1.55rem;
+  transform:translateX(-50%) rotate(-3deg); background:rgba(253,236,205,.85);
+  border-left:1px dashed rgba(20,33,94,.25); border-right:1px dashed rgba(20,33,94,.25); z-index:2}
+.offer-side .hand-note{font-size:1.65rem; color:var(--sun); display:block; transform:rotate(-1.5deg); margin-top:1.8rem; text-align:center}
+</style>
+</head>
+<body>
+<div class="strip"><div class="wrap">
+  <span>West Valley only <span class="dot">★</span> we drive to our customers</span>
+  <span>Local support, 24/7/365</span>
+</div></div>
+
+<header class="wrap masthead halftone">
+  <a class="logo-chip" href="/">
+    <span class="wordmark">PHX POS <em>&amp; Payments</em><small>Surprise, Arizona</small></span>
+  </a>
+  <nav aria-label="Page">
+    <a href="#offer">The offer</a><a href="#fees">Card fees</a><a href="#switch">Switching</a><a href="#area">Service area</a>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO : photo-led -->
+  <div class="hero">
+    <div class="hero-photo">
+      <img src="assets/hero-dining.jpg" alt="TableTurn POS station on a marble counter in a full-service dining room, table map on the screen" width="1536" height="1024" fetchpriority="high">
+      <div class="hero-sign">
+        <span class="kicker">TableTurn POS · Sold &amp; supported locally</span>
+        <h1 class="reg">Free hardware.<br><span class="o">No contract.</span><br><span class="hl">No rent</span> on your own register.</h1>
+        <p class="lede">We install TableTurn POS in West Valley restaurants — free core hardware for qualifying merchants, no SaaS fees through 2027, and a local team that shows up when something breaks on a Friday night.</p>
+        <div class="cta-row">
+          <a class="btn btn-solid" href="mailto:phxpos@gmail.com?subject=Free%20in-person%20demo">Book a free in-person demo</a>
+          <a class="btn btn-ghost" href="https://phxpos.github.io/phxpos-demo/">Run the self-guided demo</a>
+        </div>
+        <span class="hand hand-note">← that&rsquo;s the whole pitch, really</span>
+        <p class="fine">We bring the system to your restaurant and run your actual menu on it. No pressure, nothing to sign. *Enterprise terms — free core hardware for qualifying merchants; we will walk through exactly what qualifies at your demo, in plain numbers.</p>
+      </div>
+      <div class="burst" aria-hidden="true"><span><small>SaaS fees</small><b>$0.00</b><small>thru 2027*</small></span></div>
+      <figure class="p-mini" style="margin:0">
+        <img src="assets/bundle-main.jpg" alt="TableTurn POS station with customer display, printer and payment device" width="1200" height="1200">
+        <figcaption>the register, earning its keep</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="cities-clip"><div class="cities" aria-label="Service area cities"><div class="cities-inner" id="cities">
+    <span>Surprise <b>★</b></span><span>Peoria <b>★</b></span><span>Goodyear <b>★</b></span><span>Glendale <b>★</b></span><span>Avondale <b>★</b></span><span>Buckeye <b>★</b></span>
+  </div></div></div>
+
+  <!-- OFFER -->
+  <section class="offer" id="offer"><div class="wrap">
+    <div class="sec-head"><span class="sec-no">01 · THE MENU BOARD</span>
+      <h2 class="reg-cream">What you get, <span class="o">posted plain.</span></h2>
+      <p>One offer, stated like a menu board. If a line below does not apply to your restaurant, we will say so before you switch — not after.</p></div>
+    <div class="offer-grid">
+      <div class="board">
+        <div class="brow"><span class="n">1</span><h3>Free core hardware</h3><span class="tag">qualifying merchants</span><p>For qualifying merchants. The station, payment device, and the core kit to run your floor — not a lease dressed up as a gift.</p></div>
+        <div class="brow"><span class="n">2</span><h3>No SaaS fees through 2027</h3><span class="tag">$0.00 / month</span><p>Under Enterprise terms, the monthly software rent most systems charge simply is not on your bill through 2027.</p></div>
+        <div class="brow"><span class="n">3</span><h3>No contract</h3><span class="tag">leave anytime</span><p>If we stop earning your business, you can leave. No buyout clause holding your register hostage.</p></div>
+        <div class="brow"><span class="n">4</span><h3>Your menu, built with you</h3><span class="tag">you approve it first</span><p>We build the menu and review it with you item by item before go-live. Nothing goes live until you have seen it and approved it.</p></div>
+        <div class="brow"><span class="n">5</span><h3>Local support, plus 24/7/365</h3><span class="tag">we show up</span><p>A West Valley team that installs your system and shows up in person — with round-the-clock support behind it for everything else.</p></div>
+        <div class="brow"><span class="n">6</span><h3>Dual pricing / cash discount</h3><span class="tag">fees off your books</span><p>Set up so card fees stop coming out of your pocket: the posted price covers the card cost, cash customers get the discount.</p></div>
+      </div>
+      <aside class="offer-side">
+        <figure class="polaroid" style="margin:0">
+          <img src="assets/bundle-station.jpg" alt="TableTurn POS station with receipt printer and payment device" width="1536" height="1024" loading="lazy">
+          <figcaption>yours, on your counter</figcaption>
+        </figure>
+        <span class="hand hand-note">no fine-print specials.<br>that&rsquo;s the board.</span>
+      </aside>
+    </div>
+  </div></section>
+
+<style>
+/* ---------- FEES : sunburst cream, big receipt, red-pencil circle ---------- */
+.fees{background:
+  radial-gradient(900px 520px at 10% -4%, rgba(245,166,35,.4), transparent 62%),
+  linear-gradient(180deg,#FFF3D6, var(--cream))}
+.fee-grid{display:grid; grid-template-columns:1fr .95fr; gap:3.4rem; align-items:start}
+.fee-copy p{font-size:1.14rem; max-width:32rem}
+.fee-copy .big{font-family:"Zilla Slab",serif; font-weight:700; color:var(--blue);
+  font-size:clamp(2.5rem,1.8rem + 3.2vw,4.2rem); line-height:1; margin:1.4rem 0}
+.fee-copy .big .o{color:var(--orange-d)}
+.pencil{position:relative; display:inline-block; padding:.05em .3em}
+.pencil svg{position:absolute; inset:-.22em -.24em; width:calc(100% + .48em); height:calc(100% + .44em); overflow:visible; pointer-events:none}
+.receipt-wrap{position:relative; padding-top:1.2rem}
+.receipt{background:var(--paper); color:var(--ink); padding:2.1rem 2rem 1.7rem;
+  box-shadow:16px 16px 0 var(--orange); transform:rotate(-1.6deg); position:relative;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),97.5% 100%,95% calc(100% - 10px),92.5% 100%,90% calc(100% - 10px),87.5% 100%,85% calc(100% - 10px),82.5% 100%,80% calc(100% - 10px),77.5% 100%,75% calc(100% - 10px),72.5% 100%,70% calc(100% - 10px),67.5% 100%,65% calc(100% - 10px),62.5% 100%,60% calc(100% - 10px),57.5% 100%,55% calc(100% - 10px),52.5% 100%,50% calc(100% - 10px),47.5% 100%,45% calc(100% - 10px),42.5% 100%,40% calc(100% - 10px),37.5% 100%,35% calc(100% - 10px),32.5% 100%,30% calc(100% - 10px),27.5% 100%,25% calc(100% - 10px),22.5% 100%,20% calc(100% - 10px),17.5% 100%,15% calc(100% - 10px),12.5% 100%,10% calc(100% - 10px),7.5% 100%,5% calc(100% - 10px),2.5% 100%,0 calc(100% - 10px))}
+.receipt h3{font-size:1.2rem; text-transform:uppercase; letter-spacing:.16em; text-align:center;
+  border-bottom:2px dashed rgba(24,45,137,.5); padding-bottom:.8rem; margin-bottom:1rem; color:var(--blue)}
+.receipt table{width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; font-size:1.06rem}
+.receipt td{padding:.62rem 0; border-bottom:1px dotted rgba(24,45,137,.4)}
+.receipt td:last-child{text-align:right; font-weight:700}
+.receipt .total td{border-bottom:none; border-top:2.5px solid var(--blue);
+  font-family:"Zilla Slab",serif; font-size:1.75rem; color:var(--orange-d); padding-top:.9rem}
+.receipt .note{font-size:.82rem; margin:1rem 0 .4rem; text-align:center}
+.stamp{position:absolute; right:-.9rem; top:-.4rem; z-index:3; transform:rotate(8deg);
+  border:3.5px solid var(--red); color:var(--red); background:rgba(255,246,222,.94);
+  font-family:"Zilla Slab",serif; font-weight:700; text-transform:uppercase; letter-spacing:.07em;
+  padding:.4rem .85rem; font-size:1.05rem; text-align:center; line-height:1.1;
+  box-shadow:inset 0 0 0 2px rgba(179,58,30,.3)}
+.p-tap{position:relative; width:82%; margin:2.8rem 0 0 auto; transform:rotate(2.5deg);
+  background:#fff; padding:.6rem .6rem 0; border:1px solid rgba(20,33,94,.25); box-shadow:0 16px 30px rgba(14,27,84,.3)}
+.p-tap figcaption{font-family:Caveat,cursive; font-weight:700; font-size:1.35rem; color:var(--ink); text-align:center; padding:.35rem .2rem .6rem}
+.p-tap::before{content:""; position:absolute; top:-.8rem; left:50%; width:6.5rem; height:1.55rem;
+  transform:translateX(-50%) rotate(-3deg); background:rgba(253,236,205,.85);
+  border-left:1px dashed rgba(20,33,94,.25); border-right:1px dashed rgba(20,33,94,.25); z-index:2}
+
+/* ---------- SWITCH : orange field, road, photo strip ---------- */
+.switch{background:var(--orange); color:#2A1600; overflow:hidden}
+.switch::before{content:""; position:absolute; inset:0; opacity:.12;
+  background-image:radial-gradient(rgba(36,17,0,.9) 1.2px, transparent 1.35px); background-size:16px 16px}
+.switch .wrap{position:relative}
+.switch h2{color:#241100} .switch .sec-no{color:#241100}
+.road{position:relative; margin-top:1rem}
+.road::before{content:""; position:absolute; left:0; right:0; top:2.15rem; border-top:5px dashed rgba(36,17,0,.55)}
+.steps{display:grid; grid-template-columns:repeat(4,1fr); gap:2rem; position:relative}
+.step .marker{display:inline-grid; place-items:center; width:4.3rem; height:4.3rem; border-radius:50%;
+  background:var(--blue); color:var(--cream); border:3.5px solid var(--cream);
+  box-shadow:0 0 0 3px var(--blue), 6px 7px 0 rgba(36,17,0,.35);
+  font-family:"Zilla Slab",serif; font-weight:700; font-size:1.7rem; margin-bottom:1.2rem}
+.step:nth-child(odd){transform:translateY(.9rem) rotate(-.6deg)}
+.step:nth-child(even){transform:rotate(.6deg)}
+.step h3{font-size:1.4rem; color:#241100; margin-bottom:.45rem}
+.step p{margin:0; font-size:1rem; color:#3A1E00; max-width:17rem}
+.switch .hand-note{font-size:1.8rem; color:#241100; display:inline-block; transform:rotate(-1.5deg); margin-top:2.8rem}
+
+/* photo strip — proof band */
+.strip-photos{background:var(--blue-deep); padding:3.4rem 0 3.8rem}
+.strip-photos .lbl{color:var(--sun); font-family:"Zilla Slab",serif; font-weight:700; letter-spacing:.14em;
+  text-transform:uppercase; font-size:.95rem; margin-bottom:1.4rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:.5rem}
+.strip-photos .lbl .hand{color:var(--cream); text-transform:none; letter-spacing:0; font-size:1.45rem; transform:rotate(-1.5deg)}
+.photo-row{display:grid; grid-template-columns:repeat(3,1fr); gap:1.6rem}
+.photo-row figure{background:#fff; padding:.55rem .55rem 0; margin:0; border:1px solid rgba(20,33,94,.3);
+  box-shadow:0 14px 26px rgba(0,0,0,.4); position:relative}
+.photo-row figure:nth-child(1){transform:rotate(-1.6deg)}
+.photo-row figure:nth-child(2){transform:rotate(1.2deg) translateY(.6rem)}
+.photo-row figure:nth-child(3){transform:rotate(-.8deg)}
+.photo-row figcaption{font-family:Caveat,cursive; font-weight:700; font-size:1.3rem; color:var(--ink); text-align:center; padding:.35rem .2rem .55rem}
+.photo-row img{aspect-ratio:4/3; object-fit:cover; width:100%}
+
+/* ---------- AREA : full-bleed photo, sign panel ---------- */
+.area{padding:0}
+.area-bg{position:relative}
+.area-bg>img{width:100%; height:min(46rem,88vh); object-fit:cover; object-position:center 60%}
+.area-panel{position:absolute; right:max(1.25rem,calc(50% - 620px)); top:50%; transform:translateY(-50%) rotate(.8deg);
+  width:min(30rem,calc(100% - 2.5rem)); background:var(--blue); color:var(--cream);
+  border:3px solid var(--cream); outline:1.5px solid rgba(253,236,205,.7); outline-offset:6px;
+  padding:2rem 2.1rem; box-shadow:-16px 16px 0 rgba(14,27,84,.55)}
+.area-panel h2{color:var(--cream); font-size:clamp(2rem,1.5rem + 2vw,2.9rem)}
+.area-panel h2 .o{color:var(--sun)}
+.area-panel p{color:#E7ECFF}
+.area-list{list-style:none; margin:1.2rem 0 0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:0 2rem}
+.area-list li{font-family:"Zilla Slab",serif; font-size:1.3rem; font-weight:600; padding:.45rem 0;
+  border-bottom:1.5px dashed rgba(253,236,205,.45); display:flex; justify-content:space-between}
+.area-list li::after{content:"→"; color:var(--sun); font-family:Inter,sans-serif; font-weight:700}
+
+/* ---------- CLOSING : painted sign ---------- */
+.closing{background:var(--blue-deep); color:var(--cream); padding:0 0 4.8rem; text-align:center}
+.closing .skyline{width:min(920px,100%); margin:0 auto; border:3px solid rgba(253,236,205,.85);
+  border-top:none; box-shadow:0 18px 34px rgba(0,0,0,.35)}
+.closing h2{color:var(--cream); margin-top:2.9rem; font-size:clamp(2.6rem,1.7rem + 4vw,4.6rem)}
+.closing h2 .o{color:var(--sun)}
+.closing p{color:#E7ECFF; font-size:1.14rem; max-width:36rem; margin:1.2rem auto 0}
+.closing .cta-row{justify-content:center}
+.closing .btn-solid{box-shadow:6px 6px 0 rgba(0,0,0,.5)}
+.closing .hand-note{font-size:1.8rem; color:var(--sun); display:inline-block; transform:rotate(-2deg); margin-top:1.6rem}
+footer{background:#081038; color:#C9D2F5; padding:2.6rem 0; font-size:.92rem}
+footer .wrap{display:flex; justify-content:space-between; gap:2rem; flex-wrap:wrap}
+footer strong{color:var(--cream); font-family:"Zilla Slab",serif; font-size:1.15rem}
+footer a{color:var(--cream)}
+
+@media (max-width:1080px){
+  .offer-grid{grid-template-columns:1fr}
+  .offer-side{max-width:26rem}
+  .hero .p-mini{display:none}
+}
+@media (max-width:980px){
+  nav{display:none}
+  .fee-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .road::before{display:none}
+  .step:nth-child(odd),.step:nth-child(even){transform:none}
+  .photo-row{grid-template-columns:1fr 1fr}
+  .photo-row figure:nth-child(3){display:none}
+  .burst{width:8.6rem; height:8.6rem; top:1.2rem}
+  .burst b{font-size:1.15rem}
+  .area-panel{position:relative; right:auto; top:auto; transform:rotate(.8deg);
+    margin:-7rem auto 3rem; width:min(32rem,calc(100% - 2.5rem))}
+  .area-bg>img{height:26rem}
+}
+@media (max-width:760px){
+  /* hero becomes photo on top, sign panel below overlapping */
+  .hero-photo{height:auto; padding-bottom:1rem}
+  .hero-photo>img{position:relative; height:24rem}
+  .hero-sign{position:relative; left:auto; top:auto; transform:rotate(-1deg);
+    margin:-6.5rem auto 0; width:calc(100% - 2rem)}
+  .burst{top:1rem; bottom:auto; right:.8rem}
+  .cities-clip{margin-top:1.2rem}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:1fr}
+  .photo-row{grid-template-columns:1fr}
+  .photo-row figure:nth-child(2){transform:rotate(1deg)}
+  .strip .wrap{justify-content:flex-start}
+  .p-tap{width:94%}
+  .stamp{right:.2rem}
+  .brow{grid-template-columns:3.2rem 1fr}
+  .brow .tag{grid-column:2; justify-self:start}
+  .brow p{grid-column:2}
+  .logo-chip img{width:64px}
+}
+</style>
+
+  <!-- FEES -->
+  <section class="fees halftone" id="fees"><div class="wrap">
+    <div class="sec-head"><span class="sec-no">02 · CARD FEES</span>
+      <h2>Do the math on your own dining room.</h2></div>
+    <div class="fee-grid">
+      <div class="fee-copy">
+        <p>Card fees never send an invoice. They take a cut of every card ticket, every day, before the money reaches your account.</p>
+        <p class="big">$50k a month in card sales ≈ <span class="pencil"><span class="o">$18,000</span><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="20" rx="47" ry="16" fill="none" stroke="#B33A1E" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="290" stroke-dashoffset="14" transform="rotate(-2 50 20)"/></svg></span> a year in fees.</p>
+        <p>At roughly 3%, that is about $1,500 a month. That is a line cook. That is a new oven. With dual pricing or cash discount on TableTurn, that cost can come off your books.</p>
+        <p>Every restaurant&rsquo;s numbers are different — we will run yours in person, free.</p>
+        <div class="cta-row"><a class="btn btn-solid" href="mailto:phxpos@gmail.com?subject=Run%20my%20fee%20numbers">Run my numbers</a>
+        <span class="hand" style="font-size:1.55rem;color:var(--orange-d);transform:rotate(-2deg)">takes about 20 minutes →</span></div>
+      </div>
+      <div>
+        <div class="receipt-wrap">
+          <div class="stamp">Yours<br>to keep</div>
+          <div class="receipt" role="table" aria-label="Example card fee math">
+            <h3>*** Example month ***</h3>
+            <table>
+              <tr><td>Card sales</td><td>$50,000</td></tr>
+              <tr><td>Typical card fee rate</td><td>≈ 3%</td></tr>
+              <tr><td>Fees per month</td><td>$1,500</td></tr>
+              <tr class="total"><td>Fees per year</td><td>$18,000</td></tr>
+            </table>
+            <p class="note">Example math for illustration — your rate and volume decide your real number.</p>
+          </div>
+        </div>
+        <figure class="p-tap" style="margin-left:auto">
+          <img src="assets/pay-table.jpg" alt="Server taking a card payment on a TableTurn handheld at an outdoor cafe table" width="1402" height="1122" loading="lazy">
+          <figcaption>tap. done. fee&rsquo;s not yours.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- SWITCH -->
+  <section class="switch" id="switch"><div class="wrap">
+    <div class="sec-head"><span class="sec-no">03 · SWITCHING</span>
+      <h2>Four stops. No blank-system weekend.</h2>
+      <p>No finding menu mistakes mid-rush on a Friday, either.</p></div>
+    <div class="road"><div class="steps">
+      <div class="step"><span class="marker">1</span><h3>Demo at your restaurant</h3><p>Pick a slow afternoon. We bring TableTurn to you and run your actual menu on it.</p></div>
+      <div class="step"><span class="marker">2</span><h3>Menu built &amp; reviewed</h3><p>We build your items, modifiers, and prices, then review them with you before anything goes live.</p></div>
+      <div class="step"><span class="marker">3</span><h3>Install &amp; go-live</h3><p>Free core hardware for qualifying merchants, installed locally, launched when you say it is ready.</p></div>
+      <div class="step"><span class="marker">4</span><h3>Support that shows up</h3><p>Local, in-person help when it matters, and 24/7/365 support behind it. No contract keeping you here.</p></div>
+    </div></div>
+    <span class="hand hand-note">we drive to you for every stop. that&rsquo;s the point.</span>
+  </div></section>
+
+  <!-- PHOTO STRIP -->
+  <div class="strip-photos"><div class="wrap">
+    <div class="lbl"><span>From the counter, not a catalog</span><span class="hand">real rooms, real registers</span></div>
+    <div class="photo-row">
+      <figure>
+        <img src="assets/pizzeria.jpg" alt="Pizza counter with a TableTurn station and customer display as a guest hands over a card" width="1402" height="1122" loading="lazy">
+        <figcaption>where our customers work</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/bundle-cfd.jpg" alt="TableTurn station with customer-facing display showing the home screen, cash drawer and payment device" width="1200" height="1200" loading="lazy">
+        <figcaption>the station, up close</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/hero-pizza.jpg" alt="Pizza shop counter with a TableTurn station, pizza builder on the customer display" width="1536" height="1024" loading="lazy">
+        <figcaption>friday night, handled</figcaption>
+      </figure>
+    </div>
+  </div></div>
+
+  <!-- AREA -->
+  <section class="area" id="area">
+    <div class="area-bg">
+      <img src="assets/dining-station.jpg" alt="Server ringing at a TableTurn station in a full-service dining room" width="1402" height="1122" loading="lazy">
+      <div class="area-panel">
+        <span class="sec-no" style="color:var(--sun)">04 · SERVICE AREA</span>
+        <h2>West Valley only. <span class="o">On purpose.</span></h2>
+        <p>We sell and support TableTurn in six cities, because local support only works if we can actually get to you. If your restaurant is here, so are we.</p>
+        <ul class="area-list">
+          <li>Surprise</li><li>Peoria</li><li>Goodyear</li><li>Glendale</li><li>Avondale</li><li>Buckeye</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="closing">
+    <img class="skyline" src="assets/skyline-band.jpg" alt="Painted desert sign art: saguaros and a rising sun on deep blue" width="1400" height="520" loading="lazy">
+    <div class="wrap">
+      <h2 class="reg-cream">See it running in <span class="o">your</span> restaurant.</h2>
+      <p>Free in-person demo, anywhere in our six cities. Tell us the restaurant and a slow afternoon — we will bring the system to you.</p>
+      <div class="cta-row">
+        <a class="btn btn-solid" href="mailto:phxpos@gmail.com?subject=Free%20in-person%20demo">Message us</a>
+      </div>
+      <span class="hand hand-note">no contract to sign at the demo. promise.</span>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <div><strong>PHX POS &amp; Payments</strong><br>TableTurn POS for West Valley restaurants.</div>
+  <div>Surprise · Peoria · Goodyear · Glendale · Avondale · Buckeye<br>
+  <a href="mailto:phxpos@gmail.com">phxpos@gmail.com</a></div>
+  <div>Free core hardware for qualifying merchants.<br>No SaaS fees through 2027 under Enterprise terms.</div>
+</div></footer>
+<script>
+// duplicate city strip once for a seamless loop
+const c=document.getElementById('cities'); c.innerHTML+=c.innerHTML;
+</script>
+</body>
+</html>
