@@ -48,9 +48,8 @@ a{color:var(--blue)}
 
 /* masthead */
 .masthead{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.6rem; padding:1rem 0 .85rem; position:relative; z-index:5}
-.logo-chip{display:flex; align-items:center; gap:1rem; text-decoration:none}
-.logo-chip img{width:250px; height:auto; border:2.5px solid var(--blue); box-shadow:5px 5px 0 var(--orange); transform:rotate(-1.5deg)}
-.mast-tag{font-family:"Zilla Slab",serif; font-weight:600; color:var(--blue); font-size:.85rem; letter-spacing:.18em; text-transform:uppercase; margin:-.3rem 0 0; text-align:center}
+.logo-chip{display:block; width:min(66.7%,480px); text-decoration:none}
+.logo-chip img{width:100%; height:auto; border:2.5px solid var(--blue); box-shadow:7px 7px 0 var(--orange)}
 nav{display:flex; gap:1.7rem; font-weight:700; font-size:.95rem; justify-content:center}
 nav a{text-decoration:none}
 nav a:hover{text-decoration:underline; text-decoration-color:var(--orange); text-decoration-thickness:3px; text-underline-offset:5px}
@@ -139,9 +138,8 @@ h2{font-size:clamp(2.3rem,1.5rem + 3.4vw,4rem); line-height:1; color:var(--blue)
 <body>
 <header class="wrap masthead halftone">
   <a class="logo-chip" href="/">
-    <img src="assets/logo.jpg" alt="PHX POS &amp; Payments" width="900" height="600">
+    <img src="assets/logo-wide.jpg" alt="PHX POS &amp; Payments" width="1538" height="929">
   </a>
-  <p class="mast-tag">Your local source for POS and payments.</p>
   <nav aria-label="Page">
     <a href="#offer">The offer</a><a href="#switch">Switching</a><a href="#area">Service area</a><a href="#contact">Contact</a>
   </nav>
@@ -151,10 +149,9 @@ h2{font-size:clamp(2.3rem,1.5rem + 3.4vw,4rem); line-height:1; color:var(--blue)
   <!-- HERO : full photo first, sign scrolls over (D3) -->
   <div class="hero">
     <div class="hero-photo">
-      <img src="assets/hero-desert.jpg" alt="Restaurant dining room with floor-to-ceiling windows looking out over a desert sunset — saguaros and mountains — with a TableTurn POS station on the counter" width="1400" height="788" fetchpriority="high">
+      <img src="assets/hero-desert.jpg" alt="Restaurant dining room with floor-to-ceiling windows looking out over a desert sunset — saguaros and mountains — with a TableTurn POS station on the counter" width="1640" height="924" fetchpriority="high">
     </div>
     <div class="hero-sign">
-      <span class="kicker">TableTurn POS · Sold &amp; supported locally</span>
       <h1 class="reg">Free hardware.<br><span class="o">No contract.</span></h1>
       <p class="lede">We install TableTurn POS in West Valley restaurants — free core hardware for qualifying merchants, and a local team that shows up when something breaks on a Friday night.</p>
       <div class="cta-row">
@@ -305,7 +302,7 @@ footer .tagline{flex:0 0 100%; text-align:center; font-family:"Zilla Slab",serif
   .brow{grid-template-columns:3.2rem 1fr}
   .brow .tag{grid-column:2; justify-self:start}
   .brow p{grid-column:2}
-  .logo-chip img{width:176px}
+  .logo-chip img{width:100%}
 }
 </style>
 
